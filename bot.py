@@ -61,7 +61,7 @@ async def send_hlr(phone: str) -> dict:
         "hlr": "1",
         "fmt": "3",
     }
-    async with httpx.AsyncClient(timeout=15) as client:
+    async with httpx.AsyncClient(timeout=15, verify=False) as client:
         resp = await client.get(SMSC_SEND_URL, params=params)
         resp.raise_for_status()
         data = resp.json()
@@ -78,7 +78,7 @@ async def get_hlr_status(phone: str, msg_id: str) -> dict:
         "fmt": "3",
         "all": "1",  # повернути всі дані включно з оператором
     }
-    async with httpx.AsyncClient(timeout=15) as client:
+    async with httpx.AsyncClient(timeout=15, verify=False) as client:
         resp = await client.get(SMSC_STATUS_URL, params=params)
         resp.raise_for_status()
         data = resp.json()
